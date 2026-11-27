@@ -42,7 +42,7 @@ def get_args() -> argparse.Namespace:
     
     ## Training Parameters
     parser.add_argument("--epochs", type=int, help="Number of epochs")
-    parser.add_argument("--train_loss", type=str, help="Loss used for training. Possible options now are 'H1' 'L1' 'L2' and 'L4'")
+    parser.add_argument("--train_loss", type=str, help="Loss used for training. Possible options now are 'H1' 'L1' 'L2' 'L4' and 'Sigmoid_Gated_L2'")
     parser.add_argument("--train_loss_type", type=str, help="Loss type used for training. Possible options now are 'rel' and 'abs'")
     parser.add_argument("--batch_size_train", type=int, help="Batch size for training")
     parser.add_argument("--batch_size_test", type=int, help="Batch size for testing")
