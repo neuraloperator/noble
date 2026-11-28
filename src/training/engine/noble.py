@@ -13,6 +13,7 @@ from training.utils.training import log_training_setup
 from training.utils.path_setup import setup_experiment_directories, build_model_string
 from training.neuro.neuron_model_utils import extract_scaled_e_features
 from training.utils.embedding import build_input_batch_with_embeddings
+from training.utils.sigmoid_gate_loss import SigmoidGatedLpLoss
 from training.visualization.plotting import plot_samples
 from training.neuro.extract_features import update_feature_errors
 
@@ -167,13 +168,14 @@ def train_model(config: dict, wandb_run: wandb.sdk.wandb_run.Run) -> None:
         'l1': LpLoss(d=1, p=1, reduction='sum'),
         'l2': LpLoss(d=1, p=2, reduction='sum'),
         'l4': LpLoss(d=1, p=4, reduction='sum'),
-        'h1': H1Loss(d=1, reduction='sum')}
+        'h1': H1Loss(d=1, reduction='sum'),
+        'sigmoid_gated_l2': SigmoidGatedLpLoss(d=1, p=2, w=10, threshold=-0.02, reduction='sum')}
 
     train_loss_key = train_config['train_loss'].lower()
     loss_type_key  = train_config['train_loss_type'].lower()
 
     if train_loss_key not in base_losses:
-        raise ValueError("Valid train_loss values in config are 'H1', 'L1', 'L2', or 'L4'.")
+        raise ValueError("Valid train_loss values in config are 'H1', 'L1', 'L2', 'L4', or 'Sigmoid_Gated_L2'.")
 
     if loss_type_key not in {'abs', 'rel'}:
         raise ValueError("Valid train_loss_type values in config are 'abs' or 'rel'.")
@@ -189,7 +191,9 @@ def train_model(config: dict, wandb_run: wandb.sdk.wandb_run.Run) -> None:
         "L2_abs": base_losses['l2'].abs,
         "L2_rel": base_losses['l2'],
         "L4_abs": base_losses['l4'].abs,
-        "L4_rel": base_losses['l4']}
+        "L4_rel": base_losses['l4'],
+        "Sigmoid_Gated_L2_abs": base_losses['sigmoid_gated_l2'].abs,
+        "Sigmoid_Gated_L2_rel": base_losses['sigmoid_gated_l2']}
 
     # ============================================================================
     # PATHS SETUP AND LOGGING
