@@ -87,6 +87,15 @@ If you find this work useful, please cite:
   year      = {2025},
   doi       = {arXiv:2506.04536}
 }
+
+@inproceedings{ghafourpour2026capturing,
+  title     = {Capturing Membrane Dynamics and Spike Timing of Human Neurons at Scale using Neural Operators},
+  author    = {Ghafourpour, Luca and Zhao, Cindy and Duruisseaux, Valentin and Tolooshams, Bahareh and Wong, Philip H and Anastassiou, Costas A and Anandkumar, Anima},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {40},
+  year      = {2026},
+  doi       = {arXiv:2611.06933}
+}
 ```
 
 ## Contact
